@@ -10,6 +10,12 @@
 <meta property="og:description" content="Three period dates in, fertile days out. Free and private — nothing is saved.">
 <meta property="og:url" content="https://fertydays.com/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://fertydays.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ferty Days: when are my fertile days? Free and private fertility calculator.">
+<meta property="og:site_name" content="Ferty Days">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdeef2">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Crect x=%225%22 y=%2210%22 width=%2254%22 height=%2249%22 rx=%226%22 fill=%22#f3e2d0%22/%3E %3Cpath d=%22M11 10h42a6 6 0 0 1 6 6v7H5v-7a6 6 0 0 1 6-6z%22 fill=%22#cf3b47%22/%3E %3Cg fill=%22#eba3ae%22%3E%3Crect x=%2210%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2219.2%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2228.4%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2237.6%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2246.8%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2210%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2219.2%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2228.4%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2246.8%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2210%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2219.2%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2228.4%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2237.6%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2246.8%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3C/g%3E %3Crect x=%2237.6%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22 fill=%22#c42f3d%22/%3E %3Crect x=%2216%22 y=%224%22 width=%226%22 height=%2213%22 rx=%223%22 fill=%22#26232a%22/%3E %3Crect x=%2242%22 y=%224%22 width=%226%22 height=%2213%22 rx=%223%22 fill=%22#26232a%22/%3E %3C/svg%3E">
 <meta name="google-adsense-account" content="ca-pub-3136341800882537">
@@ -89,15 +95,16 @@
       <button type="button" class="navbtn" id="nextM" aria-label="Next month">›</button>
     </div>
     <div class="chart" id="chart" aria-label="Estimated daily chance of pregnancy for the month shown">
-      <div class="chart-head"><b id="chartTitle">Daily chance of pregnancy</b><span id="chartRead">Hover or tap a bar</span></div>
+      <div class="chart-head"><b id="chartTitle">Daily chance of pregnancy</b><span id="chartRead">Hover or tap the chart</span></div>
       <div class="chart-body">
         <div class="chart-y"><span style="bottom:100%">30%</span><span style="bottom:66.67%">20%</span><span style="bottom:33.33%">10%</span><span style="bottom:0">0</span></div>
-        <div class="chart-plot"><div class="chart-grid"></div><div class="bars" id="bars"></div></div>
+        <div class="chart-plot"><div class="chart-grid"></div><svg class="curve" id="curve" preserveAspectRatio="none" aria-hidden="true"></svg><div class="bars" id="bars"></div></div>
       </div>
       <div class="chart-x" id="chartX"></div>
     </div>
     <div class="months" id="months"></div>
   </section>
+
 
 
 
@@ -332,29 +339,66 @@
 
   /* ---------- Bar chart of daily chance across the 3 months shown ---------- */
   var CHART_MAX = 0.30;
+  // Smooth curve through points without overshoot (monotone cubic, Fritsch-Carlson)
+  function smoothPath(pts) {
+    var n = pts.length, dx = [], m = [], t = [];
+    for (var i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / dx[i]); }
+    t[0] = m[0]; t[n - 1] = m[n - 2];
+    for (i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+    for (i = 0; i < n - 1; i++) {
+      if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+      var a = t[i] / m[i], b = t[i + 1] / m[i], h = a * a + b * b;
+      if (h > 9) { var k = 3 / Math.sqrt(h); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+    }
+    var d = "M" + pts[0][0] + "," + pts[0][1];
+    for (i = 0; i < n - 1; i++) {
+      var c = dx[i] / 3;
+      d += " C" + (pts[i][0] + c).toFixed(3) + "," + (pts[i][1] + t[i] * c).toFixed(3) + " " +
+           (pts[i + 1][0] - c).toFixed(3) + "," + (pts[i + 1][1] - t[i + 1] * c).toFixed(3) + " " +
+           pts[i + 1][0].toFixed(3) + "," + pts[i + 1][1].toFixed(3);
+    }
+    return d;
+  }
+
   function renderChart(mIdx, r, starts, plen, today) {
     var y = Math.floor(mIdx / 12), m = mIdx % 12;
     var start = Date.UTC(y, m, 1);
     var days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    var bars = "", x = "";
+    var cols = "", x = "", vals = [];
+    // include the day either side so the curve flows in and out of the month
+    for (var j = -1; j <= days; j++) vals.push(dayChance(start + j * DAY, r));
+    var pts = vals.map(function (v, k) { return [k - 0.5, 100 - Math.min(100, v / CHART_MAX * 100)]; });
     for (var i = 0; i < days; i++) {
       var t = start + i * DAY;
-      var p = dayChance(t, r);
+      var p = vals[i + 1];
       var cls = dayClass(t, r, starts, plen, today);
       var h = Math.min(100, p / CHART_MAX * 100);
       var isPP = cls.indexOf("pperiod") >= 0, isP = !isPP && cls.indexOf("period") >= 0;
       var flags = (isPP ? " pp" : isP ? " pd" : "") + (t === today ? " now" : "");
       var label = fmt(t, true) + ": " + (p >= 0.005 ? pct(p) + " chance" : "very low") +
                   (isPP ? " · predicted period" : isP ? " · period" : "") + (t === today ? " · today" : "");
-      var top = p >= 0.1 ? '<em>' + Math.round(p * 100) + '</em>' : "";
-      bars += '<div class="b' + flags + '" data-l="' + label + '" title="' + label + '"><i style="height:' + h.toFixed(1) + '%">' + top + '</i></div>';
+      var peak = p >= 0.1 && p >= vals[i] && p > vals[i + 2];
+      cols += '<div class="b' + flags + '" data-l="' + label + '" title="' + label + '">' +
+        '<i class="dot" style="bottom:' + h.toFixed(1) + '%"></i>' +
+        (peak ? '<em style="bottom:' + h.toFixed(1) + '%">' + Math.round(p * 100) + '%</em>' : "") + '</div>';
       x += '<span' + (t === today ? ' class="now"' : '') + '>' + (i + 1) + '</span>';
     }
-    $("bars").innerHTML = bars;
+    var line = smoothPath(pts);
+    var area = line + " L" + (days + 0.5) + ",100 L-0.5,100 Z";
+    $("curve").setAttribute("viewBox", "0 0 " + days + " 100");
+    $("curve").innerHTML =
+      '<defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="0">' +
+      '<stop offset="0" style="stop-color:var(--g1);stop-opacity:.55"/><stop offset=".55" style="stop-color:var(--g2)"/>' +
+      '<stop offset="1" style="stop-color:var(--g3)"/></linearGradient>' +
+      '<linearGradient id="cl" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="0">' +
+      '<stop offset="0" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g3)"/></linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#cg)"/>' +
+      '<path d="' + line + '" fill="none" stroke="url(#cl)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';
+    $("bars").innerHTML = cols;
     $("chartX").innerHTML = x;
     $("chartTitle").textContent = "Daily chance of pregnancy · " +
       new Date(start).toLocaleDateString("en-AU", { timeZone: "UTC", month: "long", year: "numeric" });
-    $("chartRead").textContent = "Hover or tap a bar";
+    $("chartRead").textContent = "Hover or tap the chart";
   }
   function readBar(e) {
     var b = e.target.closest ? e.target.closest(".b") : null;
