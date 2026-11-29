@@ -191,3 +191,17 @@ article .note.warn { margin: 18px 0; }
   .b em { display: none; }
   .chart-x span:nth-child(even) { visibility: hidden; }
 }
+
+/* Calculator pages */
+select { width: 100%; font: inherit; color: var(--text); background: var(--bg2); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; }
+.toolform { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 18px 0; }
+.toolform .actions { margin-top: 14px; }
+#out h2 { margin-top: 26px; }
+table.cycles tr.past td { color: var(--muted); opacity: .7; }
+table.cycles tr.nowrow td { background: var(--fertile); color: var(--fertile-ink); font-weight: 600; }
+.progress { position: relative; height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 18px 0 4px; }
+.progress .bar-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--g1), var(--g2) 60%, var(--g3)); transition: width .6s ease; }
+.progress span { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--card); }
+.progress-lbl { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
+.navlinks { flex-wrap: wrap; }
+@media (max-width: 640px) { .navlinks { gap: 12px; font-size: .88rem; } }
