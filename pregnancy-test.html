@@ -66,15 +66,15 @@
   <li>Read the instructions for your brand, including how long to wait before reading the result.</li>
   <li>Testing with first-morning urine can help when testing early, because it's more concentrated.</li>
   <li>"Early result" tests can sometimes detect pregnancy a few days before a missed period, but a negative that early doesn't rule pregnancy out.</li>
-  <li>A faint line is usually still a positive. Test again in a couple of days to see it darken, or see your GP.</li>
+  <li>A faint line is usually still a positive. Test again in a couple of days to see it darken, or see your healthcare professional.</li>
   <li>Some fertility medicines that contain hCG can cause a false positive.</li>
 </ul>
 
 <h2>After the result</h2>
-<p><strong>Positive:</strong> see your GP, who can confirm the pregnancy and start your antenatal care. You can work out your <a href="due-date">due date</a> now.</p>
-<p><strong>Negative but no period:</strong> wait a few days and test again. If you get a second negative and your period still hasn't come, see your GP.</p>
+<p><strong>Positive:</strong> see your healthcare professional, who can confirm the pregnancy and start your antenatal care. You can work out your <a href="due-date">due date</a> now.</p>
+<p><strong>Negative but no period:</strong> wait a few days and test again. If you get a second negative and your period still hasn't come, see your healthcare professional.</p>
 
-<div class="cta"><strong>Got a positive result and feeling unsure?</strong> You don't have to work it out alone. Pregnancy, Birth and Baby offers free, confidential support from maternal child health nurses on <a href="tel:1800882436">1800 882 436</a>, and your GP can talk you through your options and next steps.</div>
+<div class="cta"><strong>Got a positive result and feeling unsure?</strong> You don't have to work it out alone. Pregnancy, Birth and Baby offers free, confidential support from maternal child health nurses on <a href="tel:1800882436">1800 882 436</a>, and your healthcare professional can talk you through your options and next steps.</div>
 
 <script>
 (function () {
@@ -112,7 +112,7 @@
     if (mode === "period") {
       var cyc = num("pcyc", 28, 20, 45);
       var due = d + cyc * DAY, ov = due - 14 * DAY;
-      if (today - due > 60 * DAY) { $("err").textContent = "That period was a long time ago. If your period is more than a couple of weeks late, take a test now and see your GP."; $("out").hidden = true; return; }
+      if (today - due > 60 * DAY) { $("err").textContent = "That period was a long time ago. If your period is more than a couple of weeks late, take a test now and see your healthcare professional."; $("out").hidden = true; return; }
       early = ov + 10 * DAY; best = due; again = due + 3 * DAY;
       $("earlyS").textContent = "With a sensitive early-result test; may miss a pregnancy";
       $("bestS").textContent = "The day your period is due";
@@ -135,7 +135,7 @@
         [d + 6 * DAY, "Earliest likely implantation"],
         [early, "Earliest a sensitive test might show positive"],
         [best, "A test is reliable from today"],
-        [again, "If negative and still no period, test again or see your GP"]
+        [again, "If negative and still no period, test again or see your healthcare professional"]
       ];
     }
     $("early").textContent = fmt(early);

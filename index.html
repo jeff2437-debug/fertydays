@@ -104,6 +104,7 @@
 
 
 
+
   <section class="info" id="guides">
     <h2>Guides</h2>
     <h3>More calculators</h3><ul class="guides"><li><a href="due-date"><b>Due date calculator</b><span>Due date, weeks pregnant and your check-up timeline.</span></a></li><li><a href="pregnancy-test"><b>When to take a pregnancy test</b><span>The earliest and most reliable day to test.</span></a></li></ul><h3>Understanding your cycle</h3><ul class="guides"><li><a href="ovulation-signs"><b>Signs of ovulation</b><span>Cervical mucus, temperature and other body clues.</span></a></li><li><a href="ovulation-tests"><b>Ovulation tests explained</b><span>How LH tests work and when to start testing.</span></a></li><li><a href="luteal-phase"><b>The luteal phase</b><span>Why ovulation is counted back from your period.</span></a></li><li><a href="irregular-cycles"><b>Irregular cycles</b><span>What counts as irregular and what to do about it.</span></a></li><li><a href="age-and-fertility"><b>Age and fertility</b><span>How the monthly chance of pregnancy changes with age.</span></a></li></ul><h3>Ways to track ovulation and fertility</h3><ul class="guides"><li><a href="ways-to-track-ovulation"><b>Ways to track ovulation compared</b><span>Every method side by side: cost, effort and accuracy.</span></a></li><li><a href="twoday-method"><b>The TwoDay Method</b><span>A simple secretions check with two daily questions.</span></a></li><li><a href="billings-method"><b>The Billings Method</b><span>The cervical mucus method developed in Melbourne.</span></a></li><li><a href="bbt-charting"><b>Temperature (BBT) charting</b><span>How to take, chart and read your morning temperature.</span></a></li><li><a href="fertility-monitors"><b>Fertility monitors and wearables</b><span>Hormone monitors, PdG tests and temperature trackers.</span></a></li><li><a href="amh-test"><b>The AMH "egg timer" test</b><span>Why it doesn't predict your chance of pregnancy.</span></a></li></ul>
@@ -121,7 +122,7 @@
     <div class="faq">
       <details><summary>Can I use this to avoid pregnancy?</summary><p>No. Calendar predictions are estimates, and ovulation can shift from cycle to cycle because of stress, illness, travel or no clear reason at all. Please don't rely on this as contraception.</p></details>
       <details><summary>Is my information stored?</summary><p>No. Everything is calculated in your browser. Your dates are never sent to a server or saved, and they disappear when you close the page.</p></details>
-      <details><summary>What if my cycles are irregular?</summary><p>The calculator will show a wider fertile window to cover the range. Ovulation predictor kits, tracking basal body temperature, or cervical mucus changes can pin down ovulation more precisely. If your cycles are often shorter than 24 days, longer than 38 days, or vary by more than about a week, it's worth mentioning to your GP. More in <a href="irregular-cycles">irregular cycles</a>.</p></details>
+      <details><summary>What if my cycles are irregular?</summary><p>The calculator will show a wider fertile window to cover the range. Ovulation predictor kits, tracking basal body temperature, or cervical mucus changes can pin down ovulation more precisely. If your cycles are often shorter than 24 days, longer than 38 days, or vary by more than about a week, it's worth mentioning to your healthcare professional. More in <a href="irregular-cycles">irregular cycles</a>.</p></details>
       <details><summary>Which day is day 1 of my cycle?</summary><p>Day 1 is the first day of real bleeding, not spotting beforehand.</p></details>
       <details><summary>How accurate is it?</summary><p>For people with regular cycles it gives a reasonable guide, but ovulation can move by several days from one cycle to the next even when periods seem regular. Treat the fertile window as the days to focus on rather than an exact answer, and see <a href="ovulation-tests">ovulation tests</a> or <a href="ovulation-signs">signs of ovulation</a> to narrow it down.</p></details>
     </div>
@@ -401,7 +402,7 @@
     // Warnings
     var w = [];
     if (r.maxC - r.minC > 7) w.push("Your recent cycles differ by " + (r.maxC - r.minC) + " days, so the fertile window shown is wide. Ovulation tests can help narrow it down.");
-    if (r.avg < 24 || r.avg > 38) w.push("An average cycle of " + r.avg + " days is outside the typical 24–38 day range. Predictions are less reliable, and it may be worth checking with your GP.");
+    if (r.avg < 24 || r.avg > 38) w.push("An average cycle of " + r.avg + " days is outside the typical 24–38 day range. Predictions are less reliable, and it may be worth checking with your healthcare professional.");
     if (r.ageVal && r.ageVal >= 45) w.push("From the mid-40s the chance of pregnancy each cycle is very low, so the daily percentages shown are small.");
     $("warnings").innerHTML = w.map(function (s) { return '<p class="note warn">' + s + "</p>"; }).join("");
 
