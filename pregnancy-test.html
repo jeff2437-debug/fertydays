@@ -74,7 +74,7 @@
 <p><strong>Positive:</strong> see your GP, who can confirm the pregnancy and start your antenatal care. You can work out your <a href="due-date">due date</a> now.</p>
 <p><strong>Negative but no period:</strong> wait a few days and test again. If you get a second negative and your period still hasn't come, see your GP.</p>
 
-<div class="note warn"><strong>Not wanting to be pregnant?</strong> If you've had unprotected sex in the last few days, emergency contraception can still help. Emergency contraceptive pills are available from Australian pharmacies without a prescription and work best the sooner they're taken (within 3 to 5 days, depending on the type). A copper IUD fitted within 5 days is the most effective option. Ask a pharmacist or your GP, or see <a href="https://www.healthdirect.gov.au/emergency-contraception" rel="noopener">healthdirect</a>.</div>
+<div class="cta"><strong>Got a positive result and feeling unsure?</strong> You don't have to work it out alone. Pregnancy, Birth and Baby offers free, confidential support from maternal child health nurses on <a href="tel:1800882436">1800 882 436</a>, and your GP can talk you through your options and next steps.</div>
 
 <script>
 (function () {
@@ -137,9 +137,6 @@
         [best, "A test is reliable from today"],
         [again, "If negative and still no period, test again or see your GP"]
       ];
-      if (today - d <= 5 * DAY) {
-        ec = '<p class="note warn">It has been ' + days(Math.round((today - d) / DAY)) + ' since you had sex. If you don’t want to be pregnant, emergency contraception may still work. See the note below and speak to a pharmacist today.</p>';
-      }
     }
     $("early").textContent = fmt(early);
     $("best").textContent = fmt(best);
@@ -155,7 +152,7 @@
 })();
 </script>
     <h2>Sources</h2>
-    <ul class="sources"><li><a href="https://www.nhs.uk/common-health-questions/pregnancy/how-soon-can-i-do-a-pregnancy-test/" rel="noopener">NHS: How soon can I do a pregnancy test?</a></li><li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/" rel="noopener">NHS: Doing a pregnancy test</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10362823/" rel="noopener">Wilcox AJ, Baird DD, Weinberg CR. Time of implantation of the conceptus and loss of pregnancy. NEJM 1999</a></li><li><a href="https://www.healthdirect.gov.au/emergency-contraception" rel="noopener">healthdirect: Emergency contraception</a></li></ul>
+    <ul class="sources"><li><a href="https://www.nhs.uk/common-health-questions/pregnancy/how-soon-can-i-do-a-pregnancy-test/" rel="noopener">NHS: How soon can I do a pregnancy test?</a></li><li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/" rel="noopener">NHS: Doing a pregnancy test</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/10362823/" rel="noopener">Wilcox AJ, Baird DD, Weinberg CR. Time of implantation of the conceptus and loss of pregnancy. NEJM 1999</a></li><li><a href="https://www.pregnancybirthbaby.org.au/" rel="noopener">Pregnancy, Birth and Baby helpline (Australian Government)</a></li></ul>
     <p class="disclaimer">This article is general information only and isn't medical advice. Ferty Days is not a method of contraception. Talk to your doctor about fertility, pregnancy or cycle concerns.</p>
   </article>
   <section class="info">
