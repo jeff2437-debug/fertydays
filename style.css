@@ -149,3 +149,6 @@ article.card p, article.card li { max-width: 68ch; }
 .guides a:hover { border-color: var(--accent); }
 .guides b { display: block; color: var(--accent); margin-bottom: 2px; }
 .guides span { font-size: .88rem; color: var(--muted); }
+
+section.info h3 { font-size: 1.05rem; margin: 18px 0 4px; color: var(--muted); }
+article .note.warn { margin: 18px 0; }
