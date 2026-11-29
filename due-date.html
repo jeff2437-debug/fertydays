@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Due date calculator: when is my baby due? – Ferty Days</title>
-<meta name="description" content="Free pregnancy due date calculator for Australia. Work out your due date from your last period, conception or IVF transfer, how many weeks pregnant you are, and when your scans and check-ups are due.">
+<meta name="description" content="Free pregnancy due date calculator for Australia. Work out your due date from your last period or conception date, how many weeks pregnant you are, and when your scans and check-ups are due.">
 <link rel="canonical" href="https://fertydays.com/due-date">
 <meta property="og:title" content="Due date calculator: when is my baby due?">
-<meta property="og:description" content="Free pregnancy due date calculator for Australia. Work out your due date from your last period, conception or IVF transfer, how many weeks pregnant you are, and when your scans and check-ups are due.">
+<meta property="og:description" content="Free pregnancy due date calculator for Australia. Work out your due date from your last period or conception date, how many weeks pregnant you are, and when your scans and check-ups are due.">
 <meta property="og:url" content="https://fertydays.com/due-date">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#fdeef2">
@@ -15,7 +15,7 @@
 <meta name="google-adsense-account" content="ca-pub-3136341800882537">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3136341800882537" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Due date calculator: when is my baby due?", "description": "Free pregnancy due date calculator for Australia. Work out your due date from your last period, conception or IVF transfer, how many weeks pregnant you are, and when your scans and check-ups are due.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://fertydays.com/due-date", "publisher": {"@type": "Organization", "name": "Ferty Days"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Due date calculator: when is my baby due?", "description": "Free pregnancy due date calculator for Australia. Work out your due date from your last period or conception date, how many weeks pregnant you are, and when your scans and check-ups are due.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://fertydays.com/due-date", "publisher": {"@type": "Organization", "name": "Ferty Days"}}</script>
 </head>
 <body>
 <header class="top">
@@ -30,7 +30,7 @@
 <main class="wrap">
   <article class="card">
     <h1>Due date calculator: when is my baby due?</h1>
-<p class="lede">Work out your baby's estimated due date from your last period, conception date or IVF transfer, and see how far along you are with the key Australian check-ups and scans in your pregnancy.</p>
+<p class="lede">Work out your baby's estimated due date from your last period or conception date, and see how far along you are with the key Australian check-ups and scans in your pregnancy.</p>
 
 <form id="dd" class="toolform" novalidate>
   <div class="opts" style="margin-top:0">
@@ -38,8 +38,6 @@
       <select id="method">
         <option value="lmp">First day of last period</option>
         <option value="conc">Conception date</option>
-        <option value="ivf5">IVF transfer (day 5 embryo)</option>
-        <option value="ivf3">IVF transfer (day 3 embryo)</option>
       </select></div>
     <div><label for="ddate" id="ddateLbl">First day of last period</label><input type="date" id="ddate"></div>
     <div id="cycWrap"><label for="cyc">Usual cycle length <small>(days)</small></label><input type="number" id="cyc" min="20" max="45" value="28" inputmode="numeric"></div>
@@ -70,8 +68,6 @@
 <p>That rule assumes a 28-day cycle with ovulation around day 14. If your cycles are longer, you probably ovulated later, so this calculator moves your due date later by the same number of days (and earlier for shorter cycles).</p>
 <ul>
   <li><strong>From conception:</strong> due date = conception + 266 days (38 weeks).</li>
-  <li><strong>IVF, day 5 embryo:</strong> transfer date + 261 days.</li>
-  <li><strong>IVF, day 3 embryo:</strong> transfer date + 263 days.</li>
 </ul>
 
 <h2>How accurate is a due date?</h2>
@@ -94,7 +90,7 @@
   function num(id, def, lo, hi) { var v = parseInt($(id).value, 10); if (isNaN(v)) return def; return Math.min(hi, Math.max(lo, v)); }
   function days(n) { return n + " day" + (n === 1 ? "" : "s"); }
 
-  var LABELS = { lmp: "First day of last period", conc: "Conception date", ivf5: "Transfer date", ivf3: "Transfer date" };
+  var LABELS = { lmp: "First day of last period", conc: "Conception date" };
   $("method").addEventListener("change", function () {
     $("ddateLbl").textContent = LABELS[this.value];
     $("cycWrap").style.visibility = this.value === "lmp" ? "visible" : "hidden";
@@ -124,9 +120,7 @@
     if (d > today) { $("err").textContent = "That date is in the future."; $("out").hidden = true; return; }
     var edd;
     if (m === "lmp") edd = d + (280 + num("cyc", 28, 20, 45) - 28) * DAY;
-    else if (m === "conc") edd = d + 266 * DAY;
-    else if (m === "ivf5") edd = d + 261 * DAY;
-    else edd = d + 263 * DAY;
+    else edd = d + 266 * DAY;
     var lmp = edd - 280 * DAY;
     if (today - lmp > 44 * 7 * DAY) { $("err").textContent = "That date gives a pregnancy of more than 44 weeks. Please check it."; $("out").hidden = true; return; }
 
