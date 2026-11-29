@@ -88,6 +88,14 @@
       <button type="button" class="link" id="thisMonth" hidden>Back to this month</button>
       <button type="button" class="navbtn" id="nextM" aria-label="Next month">›</button>
     </div>
+    <div class="chart" id="chart" aria-label="Estimated daily chance of pregnancy for the month shown">
+      <div class="chart-head"><b id="chartTitle">Daily chance of pregnancy</b><span id="chartRead">Hover or tap a bar</span></div>
+      <div class="chart-body">
+        <div class="chart-y"><span style="bottom:100%">30%</span><span style="bottom:66.67%">20%</span><span style="bottom:33.33%">10%</span><span style="bottom:0">0</span></div>
+        <div class="chart-plot"><div class="chart-grid"></div><div class="bars" id="bars"></div></div>
+      </div>
+      <div class="chart-x" id="chartX"></div>
+    </div>
     <div class="months" id="months"></div>
   </section>
 
@@ -310,9 +318,46 @@
       html += monthHTML(Math.floor(idx / 12), idx % 12, view.r, view.starts, view.plen, today);
     }
     $("months").innerHTML = html;
+    var mid = now.getUTCFullYear() * 12 + now.getUTCMonth() + monthOffset;
+    renderChart(mid, view.r, view.starts, view.plen, today);
     $("thisMonth").hidden = monthOffset === 0;
     $("prevM").disabled = monthOffset <= -6;
     $("nextM").disabled = monthOffset >= 12;
+  }
+
+  /* ---------- Bar chart of daily chance across the 3 months shown ---------- */
+  var CHART_MAX = 0.30;
+  function renderChart(mIdx, r, starts, plen, today) {
+    var y = Math.floor(mIdx / 12), m = mIdx % 12;
+    var start = Date.UTC(y, m, 1);
+    var days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var bars = "", x = "";
+    for (var i = 0; i < days; i++) {
+      var t = start + i * DAY;
+      var p = dayChance(t, r);
+      var cls = dayClass(t, r, starts, plen, today);
+      var h = Math.min(100, p / CHART_MAX * 100);
+      var isPP = cls.indexOf("pperiod") >= 0, isP = !isPP && cls.indexOf("period") >= 0;
+      var flags = (isPP ? " pp" : isP ? " pd" : "") + (t === today ? " now" : "");
+      var label = fmt(t, true) + ": " + (p >= 0.005 ? pct(p) + " chance" : "very low") +
+                  (isPP ? " · predicted period" : isP ? " · period" : "") + (t === today ? " · today" : "");
+      var top = p >= 0.1 ? '<em>' + Math.round(p * 100) + '</em>' : "";
+      bars += '<div class="b' + flags + '" data-l="' + label + '" title="' + label + '"><i style="height:' + h.toFixed(1) + '%">' + top + '</i></div>';
+      x += '<span' + (t === today ? ' class="now"' : '') + '>' + (i + 1) + '</span>';
+    }
+    $("bars").innerHTML = bars;
+    $("chartX").innerHTML = x;
+    $("chartTitle").textContent = "Daily chance of pregnancy · " +
+      new Date(start).toLocaleDateString("en-AU", { timeZone: "UTC", month: "long", year: "numeric" });
+    $("chartRead").textContent = "Hover or tap a bar";
+  }
+  function readBar(e) {
+    var b = e.target.closest ? e.target.closest(".b") : null;
+    if (!b) return;
+    $("chartRead").textContent = b.getAttribute("data-l");
+    var prev = document.querySelector(".b.sel");
+    if (prev) prev.classList.remove("sel");
+    b.classList.add("sel");
   }
 
   function render(r, starts, plen) {
@@ -402,6 +447,8 @@
   }
 
   $("calc").addEventListener("submit", run);
+  $("bars").addEventListener("mouseover", readBar);
+  $("bars").addEventListener("click", readBar);
   $("prevM").addEventListener("click", function () { monthOffset--; renderMonths(); });
   $("nextM").addEventListener("click", function () { monthOffset++; renderMonths(); });
   $("thisMonth").addEventListener("click", function () { monthOffset = 0; renderMonths(); });

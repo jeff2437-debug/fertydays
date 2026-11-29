@@ -152,3 +152,42 @@ article.card p, article.card li { max-width: 68ch; }
 
 section.info h3 { font-size: 1.05rem; margin: 18px 0 4px; color: var(--muted); }
 article .note.warn { margin: 18px 0; }
+
+/* Daily chance bar chart */
+:root, [data-theme="rose"] { --g1: #ffc9d6; --g2: #e0457b; --g3: #6d0a26; }
+[data-theme="lilac"] { --g1: #e4d2fb; --g2: #9b5de5; --g3: #3e1670; }
+[data-theme="sage"] { --g1: #d3ecd9; --g2: #45a866; --g3: #164a26; }
+[data-theme="night"] { --g1: #5a2338; --g2: #ff7aa2; --g3: #ffd6e2; }
+.chart { --ch: 170px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 10px; margin: 8px 0 18px; }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: .92rem; }
+.chart-head span { color: var(--muted); font-size: .85rem; }
+.chart-body { display: flex; gap: 6px; }
+.chart-y { position: relative; height: var(--ch); min-width: 28px; font-size: .68rem; color: var(--muted); }
+.chart-y span { position: absolute; right: 0; transform: translateY(50%); line-height: 1; }
+.chart-plot { position: relative; flex: 1; height: var(--ch); border-bottom: 1px solid var(--line); }
+.chart-grid { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat,
+              linear-gradient(var(--line), var(--line)) 0 33.33% / 100% 1px no-repeat,
+              linear-gradient(var(--line), var(--line)) 0 66.67% / 100% 1px no-repeat; }
+.bars, .chart-x { display: flex; gap: 3px; }
+.bars { position: absolute; inset: 0; align-items: flex-end; }
+.b { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; cursor: pointer; border-radius: 4px 4px 0 0; }
+.b i { display: block; position: relative; width: 100%; min-height: 2px; border-radius: 4px 4px 1px 1px;
+  background: linear-gradient(to top, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%);
+  background-size: 100% var(--ch); background-position: bottom; transition: filter .15s; }
+.b em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: .62rem; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
+.b:hover i, .b.sel i { filter: brightness(1.12) saturate(1.2); }
+.b.sel { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.b.pd::after, .b.pp::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; border-radius: 2px; }
+.b.pd::after { background: var(--period); }
+.b.pp::after { background: repeating-linear-gradient(90deg, var(--period) 0 2px, transparent 2px 4px); }
+.b.now::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed var(--today); opacity: .45; }
+.chart-x { margin: 9px 0 0 34px; font-size: .66rem; color: var(--muted); }
+.chart-x span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; }
+.chart-x span.now { color: var(--text); font-weight: 800; }
+@media (max-width: 640px) {
+  .chart { --ch: 130px; padding: 12px 8px 8px; }
+  .bars, .chart-x { gap: 1px; }
+  .b em { display: none; }
+  .chart-x span:nth-child(even) { visibility: hidden; }
+}
