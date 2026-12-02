@@ -208,3 +208,35 @@ table.cycles tr.nowrow td { background: var(--fertile); color: var(--fertile-ink
 .wd { display: flex; align-items: center; gap: 6px; }
 .wd input { width: 4.2em; }
 .wd span { color: var(--muted); font-size: .92rem; }
+
+/* ---------- Compact controls (all sizes) ---------- */
+input[type=date], input[type=number], select { padding: 8px 10px; min-height: 42px; }
+button.go { padding: 10px 22px; }
+.opts { gap: 12px; }
+
+/* ---------- Phones: tighter spacing, two-up result boxes ---------- */
+@media (max-width: 640px) {
+  .wrap { padding: 0 12px; }
+  header.top { padding: 12px 0 4px; }
+  .hero { padding: 10px 0 4px; }
+  .card { padding: 16px 14px; margin: 14px 0; border-radius: 14px; }
+  article.card h2 { margin-top: 22px; }
+  .toolform { padding: 12px; margin: 14px 0; }
+  .opts { gap: 10px; margin-top: 8px; }
+  label { font-size: .92rem; }
+  input[type=date], input[type=number], select { min-height: 40px; padding: 7px 10px; font-size: 16px; }
+  button.go { padding: 9px 18px; font-size: 1rem; width: 100%; }
+  .toolform .actions { margin-top: 10px; }
+  .summary { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .summary .stat.hl { grid-column: 1 / -1; }
+  .stat { padding: 10px 12px; border-radius: 12px; }
+  .stat .v { font-size: 1.15rem; }
+  .stat .k { font-size: .72rem; }
+  .stat .s { font-size: .8rem; }
+  table.cycles { font-size: .9rem; }
+  table.cycles th, table.cycles td { padding: 7px 6px; }
+  .faq details { padding: 10px 12px; margin: 8px 0; }
+  .guides { gap: 8px; }
+  .guides a { padding: 10px 12px; }
+  .cta { padding: 12px 14px; margin: 18px 0; }
+}
