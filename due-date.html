@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Due date calculator: when is my baby due? – Ferty Days</title>
-<meta name="description" content="Free pregnancy due date calculator for Australia. Work out your due date from your last period or conception date, how many weeks pregnant you are, and when your scans and check-ups are due.">
+<meta name="description" content="Free pregnancy due date calculator. Work out your due date from your last period, conception date or ultrasound scan, how many weeks pregnant you are, and when your scans and check-ups are usually due.">
 <link rel="canonical" href="https://fertydays.com/due-date">
 <meta property="og:title" content="Due date calculator: when is my baby due?">
-<meta property="og:description" content="Free pregnancy due date calculator for Australia. Work out your due date from your last period or conception date, how many weeks pregnant you are, and when your scans and check-ups are due.">
+<meta property="og:description" content="Free pregnancy due date calculator. Work out your due date from your last period, conception date or ultrasound scan, how many weeks pregnant you are, and when your scans and check-ups are usually due.">
 <meta property="og:url" content="https://fertydays.com/due-date">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://fertydays.com/og-image.png">
@@ -21,7 +21,8 @@
 <meta name="google-adsense-account" content="ca-pub-3136341800882537">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3136341800882537" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Due date calculator: when is my baby due?", "description": "Free pregnancy due date calculator for Australia. Work out your due date from your last period or conception date, how many weeks pregnant you are, and when your scans and check-ups are due.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://fertydays.com/due-date", "publisher": {"@type": "Organization", "name": "Ferty Days"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out my due date from my conception date?", "acceptedAnswer": {"@type": "Answer", "text": "Add 266 days (38 weeks) to the date you conceived. If you're not sure of the exact day, use the first day of your last period instead: conception usually happens within a day of ovulation, and ovulation can be hard to pin down."}}, {"@type": "Question", "name": "When did I conceive if I know my due date?", "acceptedAnswer": {"@type": "Answer", "text": "Count back 266 days (38 weeks) from your due date. Choose “I know my due date” in the calculator above to do it for you. Treat it as an estimate: ovulation, and so conception, can easily be a few days either side."}}, {"@type": "Question", "name": "How many weeks pregnant am I?", "acceptedAnswer": {"@type": "Answer", "text": "Pregnancy weeks are counted from the first day of your last period, so you're already about two weeks pregnant when you conceive. Enter any of the dates above and the calculator shows how many weeks and days along you are today."}}, {"@type": "Question", "name": "Can my due date change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If an early ultrasound gives a date that differs from your period-based date by more than about a week, your due date is usually updated to match the scan. After that it normally stays the same for the rest of the pregnancy, even if later scans suggest a bigger or smaller baby."}}, {"@type": "Question", "name": "Is the due date accurate if my cycles are irregular?", "acceptedAnswer": {"@type": "Answer", "text": "Less so. The period-based calculation assumes you ovulated about 14 days before your next period was due, which can be well out if your cycles vary. An early scan is the most reliable way to date the pregnancy. See irregular cycles for more."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Due date calculator: when is my baby due?", "description": "Free pregnancy due date calculator. Work out your due date from your last period, conception date or ultrasound scan, how many weeks pregnant you are, and when your scans and check-ups are usually due.", "datePublished": "2026-11-29", "dateModified": "2026-12-02", "mainEntityOfPage": "https://fertydays.com/due-date", "publisher": {"@type": "Organization", "name": "Ferty Days"}}</script>
 </head>
 <body>
 <header class="top">
@@ -36,7 +37,7 @@
 <main class="wrap">
   <article class="card">
     <h1>Due date calculator: when is my baby due?</h1>
-<p class="lede">Work out your baby's estimated due date from your last period or conception date, and see how far along you are with the key Australian check-ups and scans in your pregnancy.</p>
+<p class="lede">Work out your baby's estimated due date from your last period, your conception date or an ultrasound scan. Already know your due date? Work backwards to when you likely conceived and how far along you are.</p>
 
 <form id="dd" class="toolform" novalidate>
   <div class="opts" style="margin-top:0">
@@ -44,9 +45,12 @@
       <select id="method">
         <option value="lmp">First day of last period</option>
         <option value="conc">Conception date</option>
+        <option value="scan">Ultrasound scan</option>
+        <option value="edd">I know my due date</option>
       </select></div>
     <div><label for="ddate" id="ddateLbl">First day of last period</label><input type="date" id="ddate"></div>
     <div id="cycWrap"><label for="cyc">Usual cycle length <small>(days)</small></label><input type="number" id="cyc" min="20" max="45" value="28" inputmode="numeric"></div>
+    <div id="scanWrap" hidden><label for="sw">Pregnancy age at the scan</label><div class="wd"><input type="number" id="sw" min="5" max="24" value="12" inputmode="numeric" aria-label="Weeks at the scan"><span>weeks</span><input type="number" id="sd" min="0" max="6" value="0" inputmode="numeric" aria-label="Days at the scan"><span>days</span></div></div>
   </div>
   <div class="actions"><button type="submit" class="go">Calculate due date</button></div>
   <div class="err" id="err" role="alert"></div>
@@ -56,7 +60,7 @@
   <div class="summary">
     <div class="stat hl"><div class="k">Estimated due date</div><div class="v" id="edd"></div><div class="s" id="eddS"></div></div>
     <div class="stat"><div class="k">How far along</div><div class="v" id="ga"></div><div class="s" id="gaS"></div></div>
-    <div class="stat"><div class="k">Conception</div><div class="v" id="conc"></div><div class="s">Estimated, give or take a few days</div></div>
+    <div class="stat"><div class="k">Conception</div><div class="v" id="conc"></div><div class="s" id="concS">Estimated, give or take a few days</div></div>
   </div>
   <div class="progress" aria-hidden="true"><div class="bar-fill" id="pfill"></div><span style="left:32.5%"></span><span style="left:67.5%"></span></div>
   <div class="progress-lbl"><span>1st trimester</span><span>2nd trimester</span><span>3rd trimester</span></div>
@@ -65,7 +69,7 @@
   <table class="cycles" id="terms"></table>
 
   <h2>Your pregnancy timeline</h2>
-  <p class="hint">Typical timing of check-ups, scans and vaccines in Australia. Your midwife or doctor will tailor this to you.</p>
+  <p class="hint">Typical timing of common check-ups, scans and vaccines. Schedules vary between countries, and your midwife or healthcare professional will tailor them to you.</p>
   <table class="cycles" id="timeline"></table>
 </section>
 
@@ -74,11 +78,22 @@
 <p>That rule assumes a 28-day cycle with ovulation around day 14. If your cycles are longer, you probably ovulated later, so this calculator moves your due date later by the same number of days (and earlier for shorter cycles).</p>
 <ul>
   <li><strong>From conception:</strong> due date = conception + 266 days (38 weeks).</li>
+  <li><strong>From an ultrasound scan:</strong> due date = scan date + (40 weeks minus the pregnancy age measured at the scan). A scan at 12 weeks 3 days, for example, means 27 weeks 4 days to go.</li>
+  <li><strong>Working backwards from a due date:</strong> likely conception = due date − 266 days, and the pregnancy started counting (your last period) 280 days before the due date.</li>
 </ul>
 
 <h2>How accurate is a due date?</h2>
 <p>It's an estimate. Only about 5 in every 100 babies arrive on their due date. A baby born from 37 weeks is considered term, and doctors now split that into early term (37 to 38 weeks), full term (39 to 40 weeks), late term (41 weeks) and post-term (42 weeks onwards).</p>
-<p>An early ultrasound (ideally between 8 and 14 weeks) is usually the most accurate way to date a pregnancy. If your scan date differs from the date based on your period, your midwife or doctor will usually go by the scan.</p>
+<p>An early ultrasound (ideally between 8 and 14 weeks) is usually the most accurate way to date a pregnancy. If your scan date differs from the date based on your period, your midwife or healthcare professional will usually go by the scan.</p>
+
+<h2>Common questions</h2>
+<div class="faq">
+  <details><summary>How do I work out my due date from my conception date?</summary><p>Add 266 days (38 weeks) to the date you conceived. If you're not sure of the exact day, use the first day of your last period instead: conception usually happens within a day of ovulation, and ovulation can be hard to pin down.</p></details>
+  <details><summary>When did I conceive if I know my due date?</summary><p>Count back 266 days (38 weeks) from your due date. Choose “I know my due date” in the calculator above to do it for you. Treat it as an estimate: ovulation, and so conception, can easily be a few days either side.</p></details>
+  <details><summary>How many weeks pregnant am I?</summary><p>Pregnancy weeks are counted from the first day of your last period, so you're already about two weeks pregnant when you conceive. Enter any of the dates above and the calculator shows how many weeks and days along you are today.</p></details>
+  <details><summary>Can my due date change?</summary><p>Yes. If an early ultrasound gives a date that differs from your period-based date by more than about a week, your due date is usually updated to match the scan. After that it normally stays the same for the rest of the pregnancy, even if later scans suggest a bigger or smaller baby.</p></details>
+  <details><summary>Is the due date accurate if my cycles are irregular?</summary><p>Less so. The period-based calculation assumes you ovulated about 14 days before your next period was due, which can be well out if your cycles vary. An early scan is the most reliable way to date the pregnancy. See <a href="irregular-cycles">irregular cycles</a> for more.</p></details>
+</div>
 
 <div class="cta">Planning ahead? The <a href="/">Ferty Days calculator</a> shows your fertile days, and <a href="pregnancy-test">when to take a pregnancy test</a> works out the best day to test.</div>
 
@@ -90,18 +105,23 @@
   var $ = function (id) { return document.getElementById(id); };
   function parse(s) { if (!s) return null; var p = s.split("-").map(Number); if (p.length !== 3 || p.some(isNaN)) return null; return Date.UTC(p[0], p[1] - 1, p[2]); }
   function iso(t) { return new Date(t).toISOString().slice(0, 10); }
-  function fmt(t) { return new Date(t).toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
-  function fmtS(t) { return new Date(t).toLocaleDateString("en-AU", { timeZone: "UTC", day: "numeric", month: "short" }); }
+  function fmt(t) { return new Date(t).toLocaleDateString(undefined, { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
+  function fmtS(t) { return new Date(t).toLocaleDateString(undefined, { timeZone: "UTC", day: "numeric", month: "short" }); }
   function todayUTC() { var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
   function num(id, def, lo, hi) { var v = parseInt($(id).value, 10); if (isNaN(v)) return def; return Math.min(hi, Math.max(lo, v)); }
   function days(n) { return n + " day" + (n === 1 ? "" : "s"); }
 
-  var LABELS = { lmp: "First day of last period", conc: "Conception date" };
-  $("method").addEventListener("change", function () {
-    $("ddateLbl").textContent = LABELS[this.value];
-    $("cycWrap").style.visibility = this.value === "lmp" ? "visible" : "hidden";
-  });
-  $("ddate").max = iso(todayUTC());
+  var LABELS = { lmp: "First day of last period", conc: "Conception date", scan: "Date of the scan", edd: "Your due date" };
+  function setMethod() {
+    var v = $("method").value;
+    $("ddateLbl").textContent = LABELS[v];
+    $("cycWrap").hidden = v !== "lmp";
+    $("scanWrap").hidden = v !== "scan";
+    // a due date can be in the future; the other dates can't
+    if (v === "edd") $("ddate").removeAttribute("max"); else $("ddate").max = iso(todayUTC());
+  }
+  $("method").addEventListener("change", setMethod);
+  setMethod();
 
   function ga(t, lmp) { var d = Math.floor((t - lmp) / DAY); return { w: Math.floor(d / 7), d: d % 7, total: d }; }
 
@@ -123,10 +143,13 @@
     $("err").textContent = "";
     var m = $("method").value, d = parse($("ddate").value), today = todayUTC();
     if (d === null) { $("err").textContent = "Please enter a date."; $("out").hidden = true; return; }
-    if (d > today) { $("err").textContent = "That date is in the future."; $("out").hidden = true; return; }
+    if (m !== "edd" && d > today) { $("err").textContent = "That date is in the future."; $("out").hidden = true; return; }
     var edd;
     if (m === "lmp") edd = d + (280 + num("cyc", 28, 20, 45) - 28) * DAY;
-    else edd = d + 266 * DAY;
+    else if (m === "conc") edd = d + 266 * DAY;
+    else if (m === "scan") edd = d + (280 - (num("sw", 12, 5, 24) * 7 + num("sd", 0, 0, 6))) * DAY;
+    else edd = d;
+    if (m === "edd" && edd - today > 280 * DAY) { $("err").textContent = "That due date is more than 40 weeks away. Please check it."; $("out").hidden = true; return; }
     var lmp = edd - 280 * DAY;
     if (today - lmp > 44 * 7 * DAY) { $("err").textContent = "That date gives a pregnancy of more than 44 weeks. Please check it."; $("out").hidden = true; return; }
 
@@ -138,6 +161,7 @@
     var tri = g.w < 13 ? "First trimester" : g.w < 27 ? "Second trimester" : "Third trimester";
     $("gaS").textContent = g.total < 14 ? "Counting from your last period" : tri;
     $("conc").textContent = fmtS(lmp + 14 * DAY);
+    $("concS").textContent = m === "conc" ? "The date you entered" : "Estimated, give or take a few days";
     $("pfill").style.width = Math.max(0, Math.min(100, g.total / 280 * 100)) + "%";
 
     var W = function (w, dd) { return lmp + (w * 7 + (dd || 0)) * DAY; };

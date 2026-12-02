@@ -205,3 +205,6 @@ table.cycles tr.nowrow td { background: var(--fertile); color: var(--fertile-ink
 .progress-lbl { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); }
 .navlinks { flex-wrap: wrap; }
 @media (max-width: 640px) { .navlinks { gap: 12px; font-size: .88rem; } }
+.wd { display: flex; align-items: center; gap: 6px; }
+.wd input { width: 4.2em; }
+.wd span { color: var(--muted); font-size: .92rem; }
