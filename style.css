@@ -240,3 +240,17 @@ button.go { padding: 10px 22px; }
   .guides a { padding: 10px 12px; }
   .cta { padding: 12px 14px; margin: 18px 0; }
 }
+
+/* ---------- Calendar: one month at a time on phones, swipe to change ---------- */
+.swipehint { display: none; }
+@keyframes slideL { from { opacity: .3; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes slideR { from { opacity: .3; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@media (max-width: 680px) {
+  .months { touch-action: pan-y; }
+  .months .month:not(:nth-child(2)) { display: none; }
+  .months.slide-l { animation: slideL .22s ease-out; }
+  .months.slide-r { animation: slideR .22s ease-out; }
+  .swipehint { display: block; font-size: .8rem; color: var(--muted); text-align: center; margin: -2px 0 2px; }
+  .calnav { margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .months.slide-l, .months.slide-r { animation: none; } }

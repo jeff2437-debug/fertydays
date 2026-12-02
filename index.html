@@ -77,10 +77,11 @@
 
   <section class="card" id="results" hidden aria-live="polite">
     <h2>Your results</h2>
-    <div id="todayLine" class="note"></div>
-    <div class="summary" id="summary"></div>
-    <div id="warnings"></div>
-    <table class="cycles" id="cycles"></table>
+    <div class="calnav">
+      <button type="button" class="navbtn" id="prevM" aria-label="Previous month">‹</button>
+      <button type="button" class="link" id="thisMonth" hidden>Back to this month</button>
+      <button type="button" class="navbtn" id="nextM" aria-label="Next month">›</button>
+    </div>
     <div class="legend">
       <span><i class="dot" style="background:var(--period)"></i>Period (entered)</span>
       <span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--period);background-image:repeating-linear-gradient(135deg,var(--period-soft) 0 3px,transparent 3px 7px)"></i>Period (predicted)</span>
@@ -88,12 +89,8 @@
       <span><i class="dot" style="background:var(--fertile);box-shadow:inset 0 0 0 2px var(--fertile-ink)"></i>Most fertile</span>
       <span><i class="dot" style="background:var(--ovul)"></i>Likely ovulation</span>
     </div>
-    <p class="note" style="margin:0 0 8px">The % on each day is the estimated chance of pregnancy from unprotected sex on that day alone<span id="ageNote"></span>. Daily chances can't simply be added together: across a whole cycle, the chance is about 20% for women under 30 and about 5% at 40.</p>
-    <div class="calnav">
-      <button type="button" class="navbtn" id="prevM" aria-label="Previous month">‹</button>
-      <button type="button" class="link" id="thisMonth" hidden>Back to this month</button>
-      <button type="button" class="navbtn" id="nextM" aria-label="Next month">›</button>
-    </div>
+    <p class="swipehint">Swipe the calendar or use the arrows to change month</p>
+    <div class="months" id="months"></div>
     <div class="chart" id="chart" aria-label="Estimated daily chance of pregnancy for the month shown">
       <div class="chart-head"><b id="chartTitle">Daily chance of pregnancy</b><span id="chartRead">Hover or tap the chart</span></div>
       <div class="chart-body">
@@ -102,7 +99,11 @@
       </div>
       <div class="chart-x" id="chartX"></div>
     </div>
-    <div class="months" id="months"></div>
+    <p class="note" style="margin:0 0 8px">The % on each day is the estimated chance of pregnancy from unprotected sex on that day alone<span id="ageNote"></span>. Daily chances can't simply be added together: across a whole cycle, the chance is about 20% for women under 30 and about 5% at 40.</p>
+    <div id="todayLine" class="note"></div>
+    <div class="summary" id="summary"></div>
+    <div id="warnings"></div>
+    <table class="cycles" id="cycles"></table>
   </section>
 
 
@@ -498,8 +499,31 @@
   $("calc").addEventListener("submit", run);
   $("bars").addEventListener("mouseover", readBar);
   $("bars").addEventListener("click", readBar);
-  $("prevM").addEventListener("click", function () { monthOffset--; renderMonths(); });
-  $("nextM").addEventListener("click", function () { monthOffset++; renderMonths(); });
+  function stepMonth(dir) {
+    var btn = $(dir < 0 ? "prevM" : "nextM");
+    if (btn.disabled) return;
+    monthOffset += dir; renderMonths();
+    var el = $("months");
+    el.classList.remove("slide-l", "slide-r"); void el.offsetWidth; // restart the animation
+    el.classList.add(dir < 0 ? "slide-r" : "slide-l");
+  }
+  $("prevM").addEventListener("click", function () { stepMonth(-1); });
+  $("nextM").addEventListener("click", function () { stepMonth(1); });
+  // swipe sideways on the calendar to change month (phones and tablets)
+  (function () {
+    var x0 = null, y0 = 0;
+    var el = $("months");
+    el.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) stepMonth(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
   $("thisMonth").addEventListener("click", function () { monthOffset = 0; renderMonths(); });
   $("example").addEventListener("click", function () {
     var t = todayUTC();
