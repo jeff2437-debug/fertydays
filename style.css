@@ -254,3 +254,8 @@ button.go { padding: 10px 22px; }
   .calnav { margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .months.slide-l, .months.slide-r { animation: none; } }
+/* Number box + slider */
+.ns { display: flex; align-items: center; gap: 10px; }
+.ns input[type=number] { flex: 0 0 4.6em; width: 4.6em; }
+.ns input[type=range] { flex: 1; min-width: 60px; margin: 0; height: 28px; accent-color: var(--accent); cursor: pointer; }
+.ns.empty input[type=range] { opacity: .45; }
