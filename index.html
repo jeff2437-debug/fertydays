@@ -39,6 +39,7 @@
       <button class="swatch" data-set="rose"  title="Rose"  aria-label="Rose theme"  style="background:linear-gradient(135deg,#fdeef2 50%,#b3123f 50%)"></button>
       <button class="swatch" data-set="lilac" title="Lilac" aria-label="Lilac theme" style="background:linear-gradient(135deg,#f3eefb 50%,#7a3db8 50%)"></button>
       <button class="swatch" data-set="sage"  title="Sage"  aria-label="Sage green theme" style="background:linear-gradient(135deg,#edf5ee 50%,#2f7a45 50%)"></button>
+      <button class="swatch" data-set="contrast" title="High contrast" aria-label="High contrast theme" style="background:linear-gradient(135deg,#ffffff 50%,#000000 50%)"></button>
       <button class="swatch" data-set="night" title="Night" aria-label="Night theme" style="background:linear-gradient(135deg,#2a1e29 50%,#ff7aa2 50%)"></button>
     </div>
   </div>
@@ -152,7 +153,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Theme picker (kept in memory only: nothing is stored) ---------- */
-  var themeColours = { day: "#ffffff", rose: "#fdeef2", lilac: "#f3eefb", sage: "#edf5ee", night: "#1a1219" };
+  var themeColours = { day: "#ffffff", rose: "#fdeef2", lilac: "#f3eefb", sage: "#edf5ee", contrast: "#ffffff", night: "#1a1219" };
   function setTheme(name) {
     document.documentElement.setAttribute("data-theme", name);
     document.querySelectorAll(".swatch").forEach(function (b) {
