@@ -16,10 +16,13 @@
 <meta property="og:image:alt" content="Ferty Days: when are my fertile days? Free and private fertility calculator.">
 <meta property="og:site_name" content="Ferty Days">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fdeef2">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Crect x=%225%22 y=%2210%22 width=%2254%22 height=%2249%22 rx=%226%22 fill=%22#f3e2d0%22/%3E %3Cpath d=%22M11 10h42a6 6 0 0 1 6 6v7H5v-7a6 6 0 0 1 6-6z%22 fill=%22#cf3b47%22/%3E %3Cg fill=%22#eba3ae%22%3E%3Crect x=%2210%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2219.2%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2228.4%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2237.6%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2246.8%22 y=%2228%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2210%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2219.2%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2228.4%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2246.8%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2210%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2219.2%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2228.4%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2237.6%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3Crect x=%2246.8%22 y=%2247%22 width=%227.2%22 height=%227%22 rx=%221%22/%3E%3C/g%3E %3Crect x=%2237.6%22 y=%2237.5%22 width=%227.2%22 height=%227%22 rx=%221%22 fill=%22#c42f3d%22/%3E %3Crect x=%2216%22 y=%224%22 width=%226%22 height=%2213%22 rx=%223%22 fill=%22#26232a%22/%3E %3Crect x=%2242%22 y=%224%22 width=%226%22 height=%2213%22 rx=%223%22 fill=%22#26232a%22/%3E %3C/svg%3E">
 <meta name="google-adsense-account" content="ca-pub-3136341800882537">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3136341800882537" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,6 +35,7 @@
     <nav class="navlinks"><a href="due-date">Due date</a><a href="pregnancy-test">Test date</a><a href="#guides">Guides</a></nav>
     <div class="themes" role="group" aria-label="Colour theme">
       <span>Theme</span>
+      <button class="swatch" data-set="day"   title="Daylight" aria-label="Daylight theme" style="background:linear-gradient(135deg,#ffffff 50%,#d98e04 50%)"></button>
       <button class="swatch" data-set="rose"  title="Rose"  aria-label="Rose theme"  style="background:linear-gradient(135deg,#fdeef2 50%,#b3123f 50%)"></button>
       <button class="swatch" data-set="lilac" title="Lilac" aria-label="Lilac theme" style="background:linear-gradient(135deg,#f3eefb 50%,#7a3db8 50%)"></button>
       <button class="swatch" data-set="sage"  title="Sage"  aria-label="Sage green theme" style="background:linear-gradient(135deg,#edf5ee 50%,#2f7a45 50%)"></button>
@@ -84,9 +88,9 @@
     </div>
     <div class="legend">
       <span><i class="dot" style="background:var(--period)"></i>Period (entered)</span>
-      <span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--period);background-image:repeating-linear-gradient(135deg,var(--period-soft) 0 3px,transparent 3px 7px)"></i>Period (predicted)</span>
+      <span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--period);outline:2px dashed var(--card);outline-offset:-2px"></i>Period (predicted)</span>
       <span><i class="dot" style="background:var(--fertile)"></i>Fertile</span>
-      <span><i class="dot" style="background:var(--fertile);box-shadow:inset 0 0 0 2px var(--fertile-ink)"></i>Most fertile</span>
+      <span><i class="dot peakdot"></i>Most fertile</span>
       <span><i class="dot" style="background:var(--ovul)"></i>Likely ovulation</span>
     </div>
     <p class="swipehint">Swipe the calendar or use the arrows to change month</p>
@@ -148,7 +152,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Theme picker (kept in memory only: nothing is stored) ---------- */
-  var themeColours = { rose: "#fdeef2", lilac: "#f3eefb", sage: "#edf5ee", night: "#1a1219" };
+  var themeColours = { day: "#ffffff", rose: "#fdeef2", lilac: "#f3eefb", sage: "#edf5ee", night: "#1a1219" };
   function setTheme(name) {
     document.documentElement.setAttribute("data-theme", name);
     document.querySelectorAll(".swatch").forEach(function (b) {
@@ -159,7 +163,7 @@
   document.querySelectorAll(".swatch").forEach(function (b) {
     b.addEventListener("click", function () { setTheme(b.dataset.set); });
   });
-  setTheme("rose");
+  setTheme("day");
 
   /* ---------- Date helpers (all dates handled as UTC midnight) ---------- */
   function parse(s) {
