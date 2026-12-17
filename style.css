@@ -291,3 +291,6 @@ button.go { padding: 10px 22px; }
 details.allguides { margin-top: 18px; }
 details.allguides summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 10px 0; }
 @media print { .crumbs, .keypoints { display: none; } }
+
+.byline { font-size: .88rem; color: var(--muted); margin: -6px 0 14px; }
+.byline a { color: var(--muted); }
