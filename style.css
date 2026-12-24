@@ -87,7 +87,7 @@ details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; 
 .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
 button.go {
   font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0;
-  border-radius: 999px; padding: 12px 28px; min-height: 48px; cursor: pointer;
+  border-radius: 10px; padding: 7px 18px; min-height: 40px; cursor: pointer;
 }
 button.go:hover { filter: brightness(1.07); }
 button.link { font: inherit; background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; padding: 4px; }
@@ -116,7 +116,7 @@ table.cycles th { font-size: .88rem; color: var(--muted); font-weight: 600; }
 .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 @media (max-width: 680px) { .months { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
 .calnav { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 2px; }
-.navbtn { font: inherit; font-size: 1.4rem; line-height: 1; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+.navbtn { font: inherit; font-size: 1.4rem; line-height: 1; width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
   background: var(--bg2); color: var(--accent); border: 1px solid var(--line); }
 .navbtn:disabled { opacity: .35; cursor: default; }
 .month h3 { font-size: 1.1rem; margin: 6px 0 8px; }
@@ -225,7 +225,6 @@ table.cycles tr.nowrow td { background: var(--fertile); color: var(--fertile-ink
 
 /* ---------- Compact controls (all sizes) ---------- */
 input[type=date], input[type=number], select { padding: 8px 10px; min-height: 42px; }
-button.go { padding: 10px 22px; }
 .opts { gap: 12px; }
 
 /* ---------- Phones: tighter spacing, two-up result boxes ---------- */
@@ -239,7 +238,7 @@ button.go { padding: 10px 22px; }
   .opts { gap: 10px; margin-top: 8px; }
   label { font-size: .92rem; }
   input[type=date], input[type=number], select { min-height: 40px; padding: 7px 10px; font-size: 16px; }
-  button.go { padding: 9px 18px; font-size: 1rem; width: 100%; }
+  button.go { min-height: 42px; font-size: 1rem; }
   .toolform .actions { margin-top: 10px; }
   .summary { grid-template-columns: 1fr 1fr; gap: 8px; }
   .summary .stat.hl { grid-column: 1 / -1; }
