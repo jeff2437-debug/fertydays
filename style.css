@@ -295,10 +295,10 @@ details.allguides summary { cursor: pointer; color: var(--accent); font-weight: 
 .byline a { color: var(--muted); }
 
 /* ---------- Half padding on buttons and controls (Dec 2026) ---------- */
-input[type=date], input[type=number], select { padding: 4px 5px; min-height: 0; }
-button.go { padding: 4px 9px; min-height: 0; }
-button.link { padding: 2px; }
+input[type=date], input[type=number], select { padding: 2px 3px; min-height: 0; }
+button.go { padding: 2px 5px; min-height: 0; }
+button.link { padding: 1px; }
 @media (max-width: 640px) {
-  input[type=date], input[type=number], select { padding: 4px 5px; min-height: 0; }
+  input[type=date], input[type=number], select { padding: 2px 3px; min-height: 0; }
   button.go { min-height: 0; }
 }
