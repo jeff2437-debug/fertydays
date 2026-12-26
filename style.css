@@ -305,3 +305,7 @@ button.link { padding: 1px; }
 
 /* Same height for drop-downs, date/number boxes and buttons */
 input[type=date], input[type=number], select, button.go { box-sizing: border-box; height: 34px; line-height: 1.2; }
+
+/* Drop-downs wide enough for their longest option */
+.opts select { min-width: max-content; }
+@media (min-width: 641px) { .opts:has(> :first-child select) { grid-template-columns: max-content 1fr 1fr; } }
