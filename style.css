@@ -302,3 +302,6 @@ button.link { padding: 1px; }
   input[type=date], input[type=number], select { padding: 2px 3px; min-height: 0; }
   button.go { min-height: 0; }
 }
+
+/* Same height for drop-downs, date/number boxes and buttons */
+input[type=date], input[type=number], select, button.go { box-sizing: border-box; height: 34px; line-height: 1.2; }
