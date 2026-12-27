@@ -84,6 +84,10 @@
 
   <section class="card google-auto-ads-ignore" id="results" hidden aria-live="polite">
     <h2>Your results</h2>
+    <p id="todayLine" class="lede" style="margin:4px 0 0"></p>
+    <div class="summary" id="summary"></div>
+    <div id="warnings"></div>
+    <p class="note" style="margin:8px 0 18px"><strong>These are estimates, not contraception.</strong> Ovulation can shift, so days without a percentage aren't guaranteed “safe” days.</p>
     <div class="calnav">
       <button type="button" class="navbtn" id="prevM" aria-label="Previous month">‹</button>
       <button type="button" class="link" id="thisMonth" hidden>Back to this month</button>
@@ -107,9 +111,6 @@
       <div class="chart-x" id="chartX"></div>
     </div>
     <p class="note" style="margin:0 0 8px">The % on each day is the estimated chance of pregnancy from unprotected sex on that day alone<span id="ageNote"></span>. Daily chances can't simply be added together: across a whole cycle, the chance is about 20% for women under 30 and about 5% at 40.</p>
-    <div id="todayLine" class="note"></div>
-    <div class="summary" id="summary"></div>
-    <div id="warnings"></div>
     <table class="cycles" id="cycles"></table>
   </section>
 
@@ -293,6 +294,7 @@
         c = r.cycles[i];
         if (i > 0 && t >= c.start && t < c.start + plen * DAY) cls.push("pperiod");
       }
+      if (!cls.length && r.cycles.length === 1 && t >= r.due && t < r.due + plen * DAY) cls.push("pperiod");
     }
     if (!cls.length) {
       var all = r.past.concat(r.cycles);
@@ -421,6 +423,12 @@
 
   function render(r, starts, plen) {
     var today = todayUTC();
+    var due = r.cycles[0].nextPeriod;                       // the period due after the last one entered
+    var overdue = Math.round((today - due) / DAY);          // 1 or more: expected, but not entered
+    var latest = r.last + r.maxC * DAY;                     // still inside this person's own range until here
+    r.due = due;
+    // Once a period is overdue nobody knows when the next cycle starts, so don't predict any further
+    if (overdue > 0) r.cycles = r.cycles.slice(0, 1);
     // pick the cycle whose fertile window hasn't finished yet
     var cur = r.cycles[0];
     for (var i = 0; i < r.cycles.length; i++) {
@@ -430,32 +438,50 @@
 
     // Today line
     var line = "";
-    if (cycleDay >= 1 && cycleDay <= r.avg + 7) {
+    if (overdue > 0) {
+      line = cycleDay > 90 ? "The last period you entered started <strong>" + (cycleDay - 1) + " days ago</strong>." :
+        "Today is <strong>day " + cycleDay + "</strong> of your cycle. " + (today > latest
+        ? "Your period looks about <strong>" + overdue + " day" + (overdue === 1 ? "" : "s") + " late</strong>."
+        : "Your period was expected around <strong>" + fmt(due, true) + "</strong>. Your cycles vary, so it could still come by " + fmt(latest, true) + ".");
+    } else {
       line = "Today is <strong>day " + cycleDay + "</strong> of your cycle. ";
       if (today >= cur.fertileStart && today <= cur.fertileEnd) line += "You're likely in your <strong>fertile window</strong> now.";
       else if (today < cur.fertileStart) {
-        var n = Math.round((cur.fertileStart - today) / DAY);
+        var n = Math.round((cur.fertileStart - today) / DAY), toDue = -overdue;
+        if (cur !== r.cycles[0]) line += toDue === 0 ? "Your next period is due <strong>today</strong>. " : "Your next period is likely in <strong>" + toDue + " day" + (toDue === 1 ? "" : "s") + "</strong>. ";
         line += "Your fertile window is likely to start in <strong>" + n + " day" + (n === 1 ? "" : "s") + "</strong>.";
       }
     }
     var tc = dayChance(today, r);
-    if (tc >= 0.005) line += " Estimated chance of pregnancy from sex today: <strong>" + pct(tc) + "</strong>.";
+    if (overdue <= 0 && tc >= 0.005) line += " Estimated chance of pregnancy from sex today: <strong>" + pct(tc) + "</strong>.";
     $("todayLine").innerHTML = line;
     var bd = bestDay(cur, r.mult);
 
     // Summary tiles
-    $("summary").innerHTML =
+    var gapTxt = r.gaps.length ? " (" + r.gaps.join(" &amp; ") + ")" : "";
+    $("summary").innerHTML = overdue > 0 ?
+      '<div class="stat hl"><div class="k">Period expected</div><div class="v">' + fmt(due, true) +
+      '</div><div class="s">' + overdue + " day" + (overdue === 1 ? "" : "s") + " ago</div></div>" +
+      '<div class="stat"><div class="k">Next fertile window</div><div class="v">Not known yet</div><div class="s">Add your new period date once it starts</div></div>' +
+      '<div class="stat"><div class="k">Average cycle</div><div class="v">' + r.avg + ' days</div><div class="s">' + (gapTxt ? "Your cycles:" + gapTxt.replace(/[()]/g, "") : "") + "</div></div>"
+      :
       '<div class="stat hl"><div class="k">Next fertile window</div><div class="v">' + range(cur.fertileStart, cur.fertileEnd) +
       '</div><div class="s">Best day ' + fmt(bd.t, true) + " · about " + pct(bd.p) + " chance</div></div>" +
       '<div class="stat"><div class="k">Likely ovulation</div><div class="v">' + fmt(cur.ovul, true) +
       '</div><div class="s">About ' + (r.avg - parseInt($("luteal").value || 14, 10)) + " days into the cycle</div></div>" +
-      '<div class="stat"><div class="k">Next period due</div><div class="v">' + fmt(cur.nextPeriod, true) +
-      '</div><div class="s">Average cycle ' + r.avg + " days" +
-      (r.gaps.length ? " (" + r.gaps.join(" &amp; ") + ")" : "") + "</div></div>";
+      '<div class="stat"><div class="k">Next period due</div><div class="v">' + fmt(due, true) +
+      '</div><div class="s">Average cycle ' + r.avg + " days" + gapTxt + "</div></div>";
 
     // Warnings
     var w = [];
-    if (r.maxC - r.minC > 7) w.push("Your recent cycles differ by " + (r.maxC - r.minC) + " days, so the fertile window shown is wide. Ovulation tests can help narrow it down.");
+    if (overdue > 0) {
+      w.push("<strong>Had a period since " + fmt(r.last) + "?</strong> Add its start date above to update your results.");
+      if (today > latest) w.push("<strong>No period yet?</strong> " + (overdue <= 7 ? "Being a few days late is common. " : "") +
+        'If there\'s any chance you could be pregnant, see <a href="pregnancy-test">when to take a test</a>.' +
+        (cycleDay > 90 ? " If you've gone more than three months without a period, it's worth seeing your healthcare professional." : ""));
+      w.push("The calendar stops predicting fertile days here, because your next cycle hasn't started yet.");
+    }
+    if (overdue <= 0 && r.maxC - r.minC > 7) w.push("Your recent cycles differ by " + (r.maxC - r.minC) + " days, so the fertile window shown is wide. Ovulation tests can help narrow it down.");
     if (r.avg < 24 || r.avg > 38) w.push("An average cycle of " + r.avg + " days is outside the typical 24–38 day range. Predictions are less reliable, and it may be worth checking with your healthcare professional.");
     if (r.ageVal && r.ageVal >= 45) w.push("From the mid-40s the chance of pregnancy each cycle is very low, so the daily percentages shown are small.");
     $("warnings").innerHTML = w.map(function (s) { return '<p class="note warn">' + s + "</p>"; }).join("");
@@ -468,6 +494,7 @@
         range(c.fertileStart, c.fertileEnd) + "</td><td>" + fmt(b.t) + " <small>(" + pct(b.p) + ")</small></td><td>" + fmt(c.nextPeriod) + "</td></tr>";
     });
     $("cycles").innerHTML = rows;
+    $("cycles").hidden = overdue > 0;
 
     $("ageNote").textContent = r.ageVal ? ", adjusted for age " + r.ageVal : ", for a woman around 30 (add your age above to adjust)";
     view = { r: r, starts: starts, plen: plen };
