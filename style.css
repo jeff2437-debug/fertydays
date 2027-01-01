@@ -113,14 +113,13 @@ table.cycles th { font-size: .88rem; color: var(--muted); font-weight: 600; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--muted); margin: 18px 0 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-.months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 680px) { .months { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
-.calnav { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 2px; }
 .navbtn { font: inherit; font-size: 1.4rem; line-height: 1; width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
   background: var(--bg2); color: var(--accent); border: 1px solid var(--line); }
 .navbtn:disabled { opacity: .35; cursor: default; }
 .month h3 { font-size: 1.1rem; margin: 6px 0 8px; }
-.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .dow { font-size: .72rem; text-align: center; color: var(--muted); padding-bottom: 2px; }
 .d { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 8px; position: relative; }
 .d.out { visibility: hidden; }
@@ -264,7 +263,6 @@ input[type=date], input[type=number], select { padding: 8px 10px; min-height: 42
   .months.slide-l { animation: slideL .22s ease-out; }
   .months.slide-r { animation: slideR .22s ease-out; }
   .swipehint { display: block; font-size: .8rem; color: var(--muted); text-align: center; margin: -2px 0 2px; }
-  .calnav { margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .months.slide-l, .months.slide-r { animation: none; } }
 /* Number box + slider */
@@ -321,3 +319,27 @@ input[aria-invalid="true"] { border-color: var(--period); }
 .chart-y, .chart-x, .b em { font-size: .75rem; }
 @media (max-width: 640px) { .b em { font-size: .75rem; } }
 @media (max-width: 360px) { .d i { font-size: .7rem; } .grid { gap: 2px; } }
+
+/* ---------- Calendar arrows level with the month names, and the day pop-up (Jan 2027) ---------- */
+.calwrap { position: relative; margin-top: 12px; }
+.month h3 { text-align: center; line-height: 40px; margin: 0 0 6px; }
+.calwrap .navbtn { position: absolute; top: 0; z-index: 2; }
+.calwrap .prev { left: 0; }
+.calwrap .next { right: 0; }
+.navbtn:hover:not(:disabled) { border-color: var(--accent); }
+.calback { text-align: center; margin: 6px 0 0; }
+.d.tipped { box-shadow: 0 0 0 2px var(--text); z-index: 1; }
+@media (hover: none) { .d:not(.out) { cursor: pointer; } }
+.daytip { position: absolute; z-index: 5; width: max-content; max-width: 100%; padding: 8px 12px; border-radius: 10px;
+  background: var(--text); color: var(--card); font-size: .88rem; line-height: 1.35; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.daytip b, .daytip span { display: block; }
+.daytip span::first-letter { text-transform: uppercase; }
+.daytip::after { content: ""; position: absolute; top: 100%; left: var(--arrow); margin-left: -6px; border: 6px solid transparent; border-top-color: var(--text); border-bottom: 0; }
+@media (min-width: 681px) and (max-width: 900px) {
+  .month h3 { font-size: .95rem; white-space: nowrap; }
+  .months { gap: 12px; }
+  .d i { font-size: .68rem; }
+  .month:first-child h3 { padding-left: 42px; }
+  .month:last-child h3 { padding-right: 42px; }
+}
+@media (max-width: 680px) { .calwrap { max-width: 360px; margin: 8px auto 0; } }

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261227a">
+<link rel="stylesheet" href="/style.css?v=20270102a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ferty Days", "url": "https://fertydays.com/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free, private fertile window calculator: enter your last period dates to see your fertile days, likely ovulation day and next period. Nothing you enter is saved or sent anywhere."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Ferty Days", "url": "https://fertydays.com/"}</script>
 </head>
@@ -88,11 +88,6 @@
     <div class="summary" id="summary"></div>
     <div id="warnings"></div>
     <p class="note" style="margin:8px 0 18px"><strong>These are estimates, not contraception.</strong> Ovulation can shift, so days without a percentage aren't guaranteed “safe” days.</p>
-    <div class="calnav">
-      <button type="button" class="navbtn" id="prevM" aria-label="Previous month">‹</button>
-      <button type="button" class="link" id="thisMonth" hidden>Back to this month</button>
-      <button type="button" class="navbtn" id="nextM" aria-label="Next month">›</button>
-    </div>
     <div class="legend">
       <span><i class="dot" style="background:var(--period)"></i>Period (entered)</span>
       <span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--period);outline:2px dashed var(--card);outline-offset:-2px"></i>Period (predicted)</span>
@@ -100,9 +95,15 @@
       <span><i class="dot peakdot"></i>Most fertile</span>
       <span><i class="dot" style="background:var(--ovul)"></i>Likely ovulation</span>
     </div>
-    <p class="swipehint">Swipe the calendar or use the arrows to change month</p>
+    <p class="swipehint">Tap a day for details. Swipe or use the arrows to change month.</p>
     <p class="sr" id="monthSay" role="status"></p>
-    <div class="months" id="months"></div>
+    <div class="calwrap" id="calwrap">
+      <button type="button" class="navbtn prev" id="prevM" aria-label="Previous month">‹</button>
+      <button type="button" class="navbtn next" id="nextM" aria-label="Next month">›</button>
+      <div class="months" id="months"></div>
+      <div class="daytip" id="dayTip" aria-hidden="true" hidden></div>
+    </div>
+    <div class="calback"><button type="button" class="link" id="thisMonth" hidden>Back to this month</button></div>
     <div class="chart" id="chart" role="img" aria-label="Estimated daily chance of pregnancy for the month shown">
       <div class="chart-head"><b id="chartTitle">Daily chance of pregnancy</b><span id="chartRead">Hover or tap the chart</span></div>
       <div class="chart-body">
@@ -328,10 +329,54 @@
       var ch = dayChance(t, r);
       var chTxt = ch >= 0.005 ? pct(ch) : "";
       if (chTxt) label += ", about " + chTxt + " chance of pregnancy from sex this day";
-      html += '<div class="d ' + cls + '" role="listitem"><span class="sr">' + label + '</span><span class="v" aria-hidden="true" title="' + label + '"><span>' + d + "</span>" + (chTxt ? "<i>" + chTxt + "</i>" : "") + "</span></div>";
+      html += '<div class="d ' + cls + '" role="listitem"><span class="sr">' + label + '</span><span class="v" aria-hidden="true" data-t="' + t + '" data-c="' + chTxt + '"><span>' + d + "</span>" + (chTxt ? "<i>" + chTxt + "</i>" : "") + "</span></div>";
     }
     return html + "</div></div>";
   }
+
+  /* ---------- Pop-up with a day's details (hover with a mouse, tap on a touch screen) ---------- */
+  var tipDay = null;
+  function hideTip() {
+    if (tipDay) tipDay.classList.remove("tipped");
+    tipDay = null; $("dayTip").hidden = true;
+  }
+  function showTip(day) {
+    if (day === tipDay) return;
+    hideTip();
+    var v = day.querySelector(".v"), tip = $("dayTip"), wrap = $("calwrap");
+    var has = function (c) { return day.classList.contains(c); };
+    var kind = has("period") ? "Period" : has("pperiod") ? "Predicted period" : has("ovul") ? "Likely ovulation" :
+               has("peak") ? "Most fertile" : has("fertile") ? "Fertile" : "";
+    var ch = v.getAttribute("data-c");
+    tip.innerHTML = "<b>" + fmt(+v.getAttribute("data-t"), true) + (has("today") ? " (today)" : "") + "</b>" +
+      "<span>" + (kind ? kind + " · " : "") + (ch ? "about " + ch + " chance" : "under 1% chance") + "</span>" +
+      (ch ? "" : "<span>Not a guaranteed “safe” day</span>");
+    tip.hidden = false;
+    tipDay = day; day.classList.add("tipped");
+    var w = wrap.getBoundingClientRect(), b = day.getBoundingClientRect();
+    var mid = b.left - w.left + b.width / 2;
+    var left = Math.max(0, Math.min(w.width - tip.offsetWidth, mid - tip.offsetWidth / 2));
+    tip.style.left = left + "px";
+    tip.style.top = (b.top - w.top - tip.offsetHeight - 9) + "px";
+    tip.style.setProperty("--arrow", (mid - left) + "px");
+  }
+  (function () {
+    var el = $("months");
+    var dayOf = function (e) { return e.target.closest(".d:not(.out)"); };
+    el.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var d = dayOf(e); if (d) showTip(d); else hideTip();
+    });
+    el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
+    // tap a day to open its details; tap it again, or anywhere else, to close
+    document.addEventListener("click", function (e) {
+      if (e.pointerType === "mouse") return;
+      var d = el.contains(e.target) ? dayOf(e) : null;
+      if (d && d !== tipDay) showTip(d); else hideTip();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+    window.addEventListener("resize", hideTip);
+  })();
 
   function renderMonths() {
     if (!view) return;
@@ -342,6 +387,7 @@
       var idx = now.getUTCFullYear() * 12 + now.getUTCMonth() + monthOffset + k;
       html += monthHTML(Math.floor(idx / 12), idx % 12, view.r, view.starts, view.plen, today);
     }
+    hideTip();
     $("months").innerHTML = html;
     var mid = now.getUTCFullYear() * 12 + now.getUTCMonth() + monthOffset;
     renderChart(mid, view.r, view.starts, view.plen, today);
